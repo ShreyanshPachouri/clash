@@ -50,7 +50,7 @@ export default function Login() {
           name="password"
         />
         <div className="text-right font-bold">
-          <Link href="/forgot-password">Forgot Password?</Link>
+          <Link href="/forget-password">Forgot Password?</Link>
         </div>
         <span className="text-red-400">{state.errors?.password}</span>
       </div>

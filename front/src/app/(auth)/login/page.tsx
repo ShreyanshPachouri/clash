@@ -23,7 +23,7 @@ export default async function login() {
         </div>
         <Login />
         <p className="text-center mt-2">
-          Don't have an account ?{" "}
+          Don&apos;t have an account?{" "}
           <strong>
             <Link href="/register">Register</Link>
           </strong>

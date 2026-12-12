@@ -3,7 +3,7 @@
 import { CHECK_CREDENTIALS_URL, FORGOT_PASSWORD_URL, REGISTER_URL, RESET_PASSWORD_URL } from "@/lib/apiEndPoints"
 import axios, { AxiosError } from "axios"
 
-export async function registerAction(prevState: any, formdata: FormData){
+export async function registerAction(prevState: unknown, formdata: FormData){
     try{
         const payload = Object.fromEntries(formdata.entries())
         const { data } =  await axios.post(REGISTER_URL, payload)
@@ -34,7 +34,7 @@ export async function registerAction(prevState: any, formdata: FormData){
     }
 }
 
-export async function loginAction(prevState: any, formData: FormData) {
+export async function loginAction(prevState: unknown, formData: FormData) {
   try {
     await axios.post(CHECK_CREDENTIALS_URL, {
       email: formData.get("email"),
@@ -72,7 +72,7 @@ export async function loginAction(prevState: any, formData: FormData) {
   }
 }
 
-export async function forgotPasswordAction(prevState: any, formData: FormData) {
+export async function forgotPasswordAction(prevState: unknown, formData: FormData) {
   try {
     await axios.post(FORGOT_PASSWORD_URL, {
       email: formData.get("email"),
@@ -104,7 +104,7 @@ export async function forgotPasswordAction(prevState: any, formData: FormData) {
   }
 }
 
-export async function resetPasswordAction(prevState: any, formData: FormData) {
+export async function resetPasswordAction(prevState: unknown, formData: FormData) {
   try {
     const { data } = await axios.post(RESET_PASSWORD_URL, {
       email: formData.get("email"),
