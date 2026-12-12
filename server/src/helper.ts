@@ -51,16 +51,10 @@ export const imageValidator = (size: number, mime: string): string | null => {
 }
 
 export const uploadFile = async(image: UploadedFile) => {
-    const imgExt = image?.name.split('.')
-    const imageName = uuid4() + "." + imgExt[1]
+    const imageName = uuid4() + path.extname(image.name)
     const uploadPath = process.cwd() + "/public/images/" + imageName
 
-    image.mv(uploadPath, (err) => {
-        if(err){
-            console.log(err)
-            throw new Error("Something went wrong while uploading the file.")
-        }
-    })
+    await image.mv(uploadPath)
 
     return imageName
 }

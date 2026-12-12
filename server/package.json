@@ -9,7 +9,7 @@
     "server": "nodemon ./dist/index.js",
     "watch": "tsc -w",
     "dev": "concurrently \"npm run watch\" \"npm run server\" \"npm run watch-views\"",
-    "build": "tsc",
+    "build": "tsc && npm run copy-files",
     "copy-files": "copyfiles -u 1 \"src/views/**/*\" dist/",
     "watch-views": "nodemon --watch src/views -e ejs -x \"npm run copy-files\""
   },
@@ -34,6 +34,7 @@
     "moment": "^2.31.0",
     "nodemailer": "^10.0.12",
     "prisma": "^6.19.3",
+    "socket.io": "^4.8.4",
     "uuid": "^14.0.2",
     "zod": "^4.6.5"
   },

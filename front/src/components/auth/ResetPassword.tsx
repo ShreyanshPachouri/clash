@@ -18,11 +18,13 @@ export default function ResetPassword() {
   const [state, formAction] = useActionState(resetPasswordAction, initialState);
   const router = useRouter();
   useEffect(() => {
+    let timeOut: ReturnType<typeof setTimeout> | undefined;
+
     if (state.status === 500) {
       toast.error(state.message);
     } else if (state.status === 200) {
       toast.success(state.message);
-      var timeOut = setTimeout(() => {
+      timeOut = setTimeout(() => {
         router.replace("/login");
       }, 1500);
     }
@@ -30,7 +32,7 @@ export default function ResetPassword() {
     return () => {
       clearTimeout(timeOut);
     };
-  }, [state]);
+  }, [state, router]);
 
   return (
     <form action={formAction}>

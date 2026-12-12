@@ -3,3 +3,10 @@ node_modules
 .env
 
 /src/generated/prisma
+
+# express-fileupload temp files and build output
+/tmp
+/dist
+
+# User-uploaded images
+/public/images/*

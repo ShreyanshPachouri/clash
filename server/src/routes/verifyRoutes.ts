@@ -36,7 +36,7 @@ router.get('/verify-email', async(req: Request, res: Response) => {
 })
 
 router.get('/verify-error', (req: Request, res: Response) => {
-    return res.render("auth/emailVerifyError")
+    return res.render("auth/verifyEmailError")
 })
 
 export default router
